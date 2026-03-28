@@ -1,0 +1,48 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "apps/web",
+      "port": 3000
+    },
+    {
+      "name": "api",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-pl", "flowos-api", "spring-boot:run", "--no-transfer-progress"],
+      "port": 8080
+    },
+    {
+      "name": "webhook-receiver",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-pl", "flowos-webhook-receiver", "spring-boot:run", "--no-transfer-progress"],
+      "port": 8081
+    },
+    {
+      "name": "worker",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-pl", "flowos-worker", "spring-boot:run", "--no-transfer-progress"],
+      "port": 8082
+    },
+    {
+      "name": "fanout-worker",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-pl", "flowos-fanout-worker", "spring-boot:run", "--no-transfer-progress"],
+      "port": 8083
+    },
+    {
+      "name": "analytics-consumer",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-pl", "flowos-analytics-consumer", "spring-boot:run", "--no-transfer-progress"],
+      "port": 8084
+    },
+    {
+      "name": "jobs",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-pl", "flowos-jobs", "spring-boot:run", "--no-transfer-progress"],
+      "port": 8085
+    }
+  ]
+}

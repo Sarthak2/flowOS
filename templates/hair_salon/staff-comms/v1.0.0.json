@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_staff_comms",
+  "version": "1.0.0",
+  "name": "Staff Communications",
+  "description": "Send automated briefings and updates to your team before busy periods.",
+  "business_type": "hair_salon",
+  "category": "operations",
+  "outcome_headline": "Keep your team informed and prepared automatically",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "staff_comms_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["staff-comms"]
+}

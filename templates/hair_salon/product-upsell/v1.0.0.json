@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_product_upsell",
+  "version": "1.0.0",
+  "name": "Product Upsell",
+  "description": "Recommend retail products relevant to each client's service history.",
+  "business_type": "hair_salon",
+  "category": "revenue",
+  "outcome_headline": "Increase average transaction value with personalised recommendations",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "product_upsell_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["product-upsell"]
+}

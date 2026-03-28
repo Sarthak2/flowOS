@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_social_content",
+  "version": "1.0.0",
+  "name": "Social Content",
+  "description": "Generate and schedule social media content based on your services and brand voice.",
+  "business_type": "hair_salon",
+  "category": "marketing",
+  "outcome_headline": "Keep your social media active without the manual effort",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "social_content_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["social-content"]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_supplier_stock_alert",
+  "version": "1.0.0",
+  "name": "Supplier Stock Alert",
+  "description": "Alert your team when key product stock is running low based on usage patterns.",
+  "business_type": "hair_salon",
+  "category": "operations",
+  "outcome_headline": "Never run out of key products with automated stock monitoring",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "supplier_stock_alert_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["supplier-stock-alert"]
+}

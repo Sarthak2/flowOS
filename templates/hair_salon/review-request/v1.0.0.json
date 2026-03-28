@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_review_request",
+  "version": "1.0.0",
+  "name": "Review Request",
+  "description": "Send automated review requests after appointments to build your online reputation.",
+  "business_type": "hair_salon",
+  "category": "reputation",
+  "outcome_headline": "Grow your 5-star reviews on autopilot",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "review_request_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["review-request"]
+}

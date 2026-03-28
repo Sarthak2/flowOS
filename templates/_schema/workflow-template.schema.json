@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flowos.io/schemas/workflow-template.schema.json",
+  "title": "WorkflowTemplateDefinition",
+  "type": "object",
+  "required": ["id", "version", "name", "description", "business_type", "category", "outcome_headline", "triggers", "steps", "onboarding_questions", "required_integrations"],
+  "properties": {
+    "id": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "business_type": { "type": "string" },
+    "category": { "type": "string" },
+    "outcome_headline": { "type": "string" },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "enum": ["event", "schedule", "webhook", "manual"] },
+          "event": { "type": "string" },
+          "cron": { "type": "string" },
+          "conditions": { "type": "array" }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "channel": { "type": "string" },
+          "delay": { "type": "string" },
+          "template_key": { "type": "string" },
+          "conditions": { "type": "array" }
+        }
+      }
+    },
+    "onboarding_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "question", "variable_key"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["single_choice", "multi_choice", "short_text", "file_upload", "colour_picker", "time_picker", "number_range"] },
+          "question": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "variable_key": { "type": "string" },
+          "required": { "type": "boolean" },
+          "hint": { "type": "string" }
+        }
+      }
+    },
+    "required_integrations": { "type": "array", "items": { "type": "string" } },
+    "optional_integrations": { "type": "array", "items": { "type": "string" } },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

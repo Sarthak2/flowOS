@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_welcome_sequence",
+  "version": "1.0.0",
+  "name": "Welcome Sequence",
+  "description": "Send a warm welcome to new clients with what to expect and how to prepare.",
+  "business_type": "hair_salon",
+  "category": "onboarding",
+  "outcome_headline": "Make every new client feel special from day one",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "welcome_sequence_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["welcome-sequence"]
+}

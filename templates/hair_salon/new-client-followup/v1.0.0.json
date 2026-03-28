@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_new_client_followup",
+  "version": "1.0.0",
+  "name": "New Client Follow-Up",
+  "description": "Follow up with new clients after their first visit to encourage rebooking.",
+  "business_type": "hair_salon",
+  "category": "retention",
+  "outcome_headline": "Convert first-time visitors into loyal regulars",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "new_client_followup_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["new-client-followup"]
+}

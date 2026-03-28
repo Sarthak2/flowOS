@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: flowos-worker
+
+  r2dbc:
+    url: ${DATABASE_R2DBC_URL:r2dbc:postgresql://localhost:5432/flowos}
+    username: ${DATABASE_USER:flowos}
+    password: ${DATABASE_PASSWORD:flowos}
+
+  flyway:
+    enabled: false  # Worker does not run migrations; API service owns schema
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+server:
+  port: 8082
+
+temporal:
+  service-url: ${TEMPORAL_ADDRESS:localhost:7233}
+  namespace: ${TEMPORAL_NAMESPACE:default}
+
+flowos:
+  worker:
+    realtime-task-queue: ${WORKER_REALTIME_QUEUE:realtime}
+    standard-task-queue: ${WORKER_STANDARD_QUEUE:standard}
+    batch-task-queue: ${WORKER_BATCH_QUEUE:batch}
+    payload-bucket: ${S3_PAYLOAD_BUCKET:flowos-payloads}
+
+aws:
+  region: ${AWS_REGION:us-east-1}

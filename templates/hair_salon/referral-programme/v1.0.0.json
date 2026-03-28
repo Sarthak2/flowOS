@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_referral_programme",
+  "version": "1.0.0",
+  "name": "Referral Programme",
+  "description": "Encourage happy clients to refer friends with automated referral messages.",
+  "business_type": "hair_salon",
+  "category": "growth",
+  "outcome_headline": "Turn every happy client into a referral engine",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "referral_programme_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["referral-programme"]
+}

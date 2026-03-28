@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: flowos-analytics-consumer
+
+  r2dbc:
+    url: ${DATABASE_R2DBC_URL:r2dbc:postgresql://localhost:5432/flowos}
+    username: ${DATABASE_USER:flowos}
+    password: ${DATABASE_PASSWORD:flowos}
+
+  flyway:
+    enabled: false
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+server:
+  port: 8084

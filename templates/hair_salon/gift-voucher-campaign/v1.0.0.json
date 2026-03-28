@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_gift_voucher_campaign",
+  "version": "1.0.0",
+  "name": "Gift Voucher Campaign",
+  "description": "Promote gift vouchers during key gifting seasons to drive new revenue.",
+  "business_type": "hair_salon",
+  "category": "revenue",
+  "outcome_headline": "Turn gifting seasons into your most profitable weeks",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "gift_voucher_campaign_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["gift-voucher-campaign"]
+}

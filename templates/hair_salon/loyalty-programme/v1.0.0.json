@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_loyalty_programme",
+  "version": "1.0.0",
+  "name": "Loyalty Programme",
+  "description": "Reward repeat clients with automated points updates and redemption reminders.",
+  "business_type": "hair_salon",
+  "category": "loyalty",
+  "outcome_headline": "Keep your best clients coming back with automatic rewards",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "loyalty_programme_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["loyalty-programme"]
+}

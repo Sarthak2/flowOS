@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_patch_test_reminder",
+  "version": "1.0.0",
+  "name": "Patch Test Reminder",
+  "description": "Remind clients requiring patch tests to come in 48 hours before their appointment.",
+  "business_type": "hair_salon",
+  "category": "compliance",
+  "outcome_headline": "Protect clients and your business with automated safety reminders",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "patch_test_reminder_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["patch-test-reminder"]
+}

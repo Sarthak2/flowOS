@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_monthly_revenue_report",
+  "version": "1.0.0",
+  "name": "Monthly Revenue Report",
+  "description": "Automatically generate and share monthly revenue reports with your team.",
+  "business_type": "hair_salon",
+  "category": "reporting",
+  "outcome_headline": "Get clear monthly visibility into your business performance",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "monthly_revenue_report_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["monthly-revenue-report"]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "hair_salon_appointment_reminder",
+  "version": "1.0.0",
+  "name": "Appointment Reminder",
+  "description": "Automatically reminds clients of upcoming appointments via SMS and email to reduce no-shows.",
+  "business_type": "hair_salon",
+  "category": "retention",
+  "outcome_headline": "Reduce no-shows by up to 40%",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.created",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "wait_48h",
+      "type": "wait",
+      "delay": "PT48H"
+    },
+    {
+      "id": "send_48h_reminder",
+      "type": "send_message",
+      "channel": "sms",
+      "template_key": "appointment_reminder_48h"
+    },
+    {
+      "id": "wait_24h",
+      "type": "wait",
+      "delay": "PT24H"
+    },
+    {
+      "id": "send_24h_reminder",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "appointment_reminder_24h"
+    },
+    {
+      "id": "wait_2h",
+      "type": "wait",
+      "delay": "PT2H"
+    },
+    {
+      "id": "send_2h_reminder",
+      "type": "send_message",
+      "channel": "sms",
+      "template_key": "appointment_reminder_2h"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_reminder_timing",
+      "type": "multi_choice",
+      "question": "When do you want to send reminders?",
+      "options": ["48 hours before", "24 hours before", "2 hours before"],
+      "variable_key": "reminder_timing",
+      "required": true
+    },
+    {
+      "id": "q_preferred_channel",
+      "type": "single_choice",
+      "question": "How do your clients prefer to be contacted?",
+      "options": ["SMS only", "Email only", "SMS + Email"],
+      "variable_key": "preferred_channel",
+      "required": true
+    },
+    {
+      "id": "q_cancellation_policy",
+      "type": "short_text",
+      "question": "What is your cancellation policy? (e.g. 24 hours notice required)",
+      "variable_key": "cancellation_policy",
+      "required": false,
+      "hint": "This will be included in the reminder message"
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["appointments", "reminders", "sms", "no-show-reduction"]
+}

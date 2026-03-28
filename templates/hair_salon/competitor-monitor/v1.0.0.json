@@ -1,0 +1,36 @@
+{
+  "id": "hair_salon_competitor_monitor",
+  "version": "1.0.0",
+  "name": "Competitor Monitor",
+  "description": "Track competitor reviews and pricing to help you stay ahead in your market.",
+  "business_type": "hair_salon",
+  "category": "intelligence",
+  "outcome_headline": "Stay ahead of local competitors with automated market intelligence",
+  "triggers": [
+    {
+      "type": "event",
+      "event": "appointment.completed",
+      "conditions": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "send_message",
+      "channel": "email",
+      "template_key": "competitor_monitor_email"
+    }
+  ],
+  "onboarding_questions": [
+    {
+      "id": "q_setup",
+      "type": "short_text",
+      "question": "Any customisation for this workflow?",
+      "variable_key": "custom_config",
+      "required": false
+    }
+  ],
+  "required_integrations": ["twilio"],
+  "optional_integrations": ["gmail"],
+  "tags": ["competitor-monitor"]
+}
